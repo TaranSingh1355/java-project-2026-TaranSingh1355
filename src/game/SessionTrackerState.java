@@ -14,7 +14,7 @@ public class SessionTrackerState {
     //amount of tokens that the player can get in the level
     private int finalAmountTokens;
 
-//this will run when the game starts
+    //this will run when the game starts
     // it will show the starting lives count and the amount of tokens in the level
     public SessionTrackerState(int startLiveCount, int finalAmountTokens) {
 
@@ -29,14 +29,14 @@ public class SessionTrackerState {
     }
 
 
-        //public so any other class can read the lives amount
-        public int getCurrentLives() {
-            return currentLives;
-        }
+    //public so any other class can read the lives amount
+    public int getCurrentLives() {
+        return currentLives;
+    }
 
-        //When player does not avoid hazard then a life is lost
-        public void loseLives(){
-        if (currentLives>0){
+    //When player does not avoid hazard then a life is lost
+    public void loseLives() {
+        if (currentLives > 0) {
             currentLives--;
         }
 
@@ -47,18 +47,18 @@ public class SessionTrackerState {
         return tokensCollected;
 
     }
-//amount of token increases
-public void collectedTokenAmount() {
-    tokensCollected++;
-}
+
+    //amount of token increases
+    public void collectedTokenAmount() {
+        tokensCollected++;
+    }
 
 
     // this gets the final amount of tokens collected
-    public int getFinalAmountTokens(){
+    public int getFinalAmountTokens() {
         return finalAmountTokens;
     }
 
 }
-
 
 
