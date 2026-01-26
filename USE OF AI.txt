@@ -1,0 +1,6 @@
+I have used AI to help me to set up the environment used for the project
+
+I used ChatGPT to help generate ideas for my project and the features the game could include
+
+Prompts Uses:
+Explain what I need to include in this project for milestone 1 to be successful
