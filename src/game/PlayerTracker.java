@@ -7,10 +7,16 @@ package game;
 
 import city.cs.engine.DynamicBody;
 import city.cs.engine.World;
+import city.cs.engine.*;
 
 public class PlayerTracker extends DynamicBody {
 
     public PlayerTracker(World world){
         super(world);
+
+
+        //this makes it so it can hit the player
+        Shape shape = new BoxShape(0.5f, 1.0f);
+        new SolidFixture(this, shape);
     }
 }
