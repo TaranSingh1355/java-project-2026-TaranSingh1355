@@ -5,5 +5,12 @@ package game;
 //InputTracker will help to control the player
 //CollisionRules class will check any impact on this
 
-public class PlayerTracker {
+import city.cs.engine.DynamicBody;
+import city.cs.engine.World;
+
+public class PlayerTracker extends DynamicBody {
+
+    public PlayerTracker(World world){
+        super(world);
+    }
 }
