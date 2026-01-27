@@ -14,18 +14,29 @@ public class Level1Tracker extends World {
     private final SessionTrackerState sessionState;
 
 
-public Level1Tracker(){
+public Level1Tracker() {
     super();
 
-    //It has 2 lives and 4 tokens
-    sessionState = new SessionTrackerState(2,4);
+    //creating the platform
+    Shape groundShape = null;
 
+
+    //creates a wide floor
+    groundShape = new BoxShape(30f, 0.5f);
+
+
+    //The ground will not move
+    StaticBody ground = new StaticBody(this, groundShape);
+
+    //The floor is set to be under the player
+    ground.setPosition(new Vec2(0f, -7f));
+
+    //It has 2 lives and 4 tokens
+    sessionState = new SessionTrackerState(2, 4);
 
 
     playerTracker = new PlayerTracker(this);
-
-    playerTracker.setPosition( new Vec2(-5, -5));
-
+    playerTracker.setPosition(new Vec2(-5, -5));
 
 
 }
