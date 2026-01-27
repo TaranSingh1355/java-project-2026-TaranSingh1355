@@ -4,3 +4,8 @@ I used ChatGPT to help generate ideas for my project and the features the game c
 
 Prompts Uses:
 Explain what I need to include in this project for milestone 1 to be successful
+
+
+
+
+Used built in IntelliJ features offered by City. Some lines are predicted which help build the project
