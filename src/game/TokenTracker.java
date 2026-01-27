@@ -9,12 +9,27 @@ import city.cs.engine.*;
 
 
 public class TokenTracker extends StaticBody {
-    public TokenTracker(World world) {
+    public TokenTracker(World world, SessionTrackerState sessionTrackerState ) {
         super(world);
 
+
+
+
+        // the tokens shape
         Shape shape = new CircleShape(0.5f);
         new SolidFixture(this, shape);
+
+
+        //a sensor is created using the same shape of object to check if anything touches it
+        Sensor sensor = new Sensor(this, shape);
+
+
+        //Rule when token sensor is touched, token vanishes and token amount increases
+
+    sensor.addSensorListener(new TokenCollisionRules(sessionTrackerState));
     }
+
+
 }
 
 
