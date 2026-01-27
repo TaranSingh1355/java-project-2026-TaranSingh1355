@@ -4,5 +4,40 @@ package game;
 // This woill also create the players spawn
 //This will start the simulation
 
-public class Level1Tracker {
+import city.cs.engine.*;
+import org.jbox2d.common.Vec2;
+
+
+public class Level1Tracker extends World {
+
+    private final PlayerTracker playerTracker;
+    private final SessionTrackerState sessionState;
+
+
+public Level1Tracker(){
+    super();
+
+    //It has 2 lives and 4 tokens
+    sessionState = new SessionTrackerState(2,4);
+
+
+
+    playerTracker = new PlayerTracker(this);
+
+    playerTracker.setPosition( new Vec2(-5, -5));
+
+
+
 }
+
+    public PlayerTracker getPlayerTracker() {
+        return playerTracker;
+    }
+
+    public SessionTrackerState getSessionTrackerState() {
+    return sessionState;
+    }
+
+
+}
+
