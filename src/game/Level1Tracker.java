@@ -37,6 +37,20 @@ public Level1Tracker() {
 
     playerTracker = new PlayerTracker(this);
     playerTracker.setPosition(new Vec2(-5, -5));
+    //create 4 tokens in the level 1 world
+
+    TokenTracker tokenA = new TokenTracker(this);
+    tokenA.setPosition(new Vec2(-8, -5));
+
+    TokenTracker tokenB = new TokenTracker(this);
+    tokenB.setPosition(new Vec2(-1, -3));
+
+    TokenTracker tokenC = new TokenTracker(this);
+    tokenC.setPosition(new Vec2(6,-2));
+
+    TokenTracker tokenD = new TokenTracker(this);
+    tokenD.setPosition(new Vec2(8, -5));
+
 
 
 }
@@ -48,6 +62,7 @@ public Level1Tracker() {
     public SessionTrackerState getSessionTrackerState() {
     return sessionState;
     }
+
 
 
 }
