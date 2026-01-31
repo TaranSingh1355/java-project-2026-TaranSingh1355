@@ -9,3 +9,10 @@ Explain what I need to include in this project for milestone 1 to be successful
 
 
 Used built in IntelliJ features offered by City. Some lines are predicted which help build the project
+
+
+AI has helped inform me of which imports to use when creating my game from the city engine
+
+
+
+used cityEngine to instantiate a StepListener where the world is defined, run .addStepListener() on it.
