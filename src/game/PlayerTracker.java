@@ -25,5 +25,7 @@ public class PlayerTracker extends Walker {
         this.applyImpulse(new Vec2(0, force));
     }
 
+
+
 }
 
