@@ -8,8 +8,9 @@ package game;
 import city.cs.engine.DynamicBody;
 import city.cs.engine.World;
 import city.cs.engine.*;
+import org.jbox2d.common.Vec2;
 
-public class PlayerTracker extends DynamicBody {
+public class PlayerTracker extends Walker {
 
     public PlayerTracker(World world){
         super(world);
@@ -19,4 +20,10 @@ public class PlayerTracker extends DynamicBody {
         Shape shape = new BoxShape(0.5f, 1.0f);
         new SolidFixture(this, shape);
     }
+
+    public void jump(float force) {
+        this.applyImpulse(new Vec2(0, force));
+    }
+
 }
+
