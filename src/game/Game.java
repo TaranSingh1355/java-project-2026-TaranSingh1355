@@ -37,9 +37,9 @@ public class Game {
 
         //make a character (with an overlaid image)
         Shape studentShape = new BoxShape(1,2);
-        DynamicBody student = new DynamicBody(world, studentShape);
-        student.setPosition(new Vec2(4,-5));
-        student.addImage(new BodyImage("data/student.png", 4));
+        PlayerTracker player = new PlayerTracker(world);
+        player.setPosition(new Vec2(4,-5));
+        player.addImage(new BodyImage("data/student.png", 4));
 
 
         //3. make a view to look into the game world
@@ -59,12 +59,28 @@ public class Game {
         // when the x button is pressed
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLocationByPlatform(true);
+
         // don't let the frame be resized
         frame.setResizable(false);
         // size the frame to fit the world view
         frame.pack();
+
+
+
         // finally, make the frame visible
         frame.setVisible(true);
+
+
+        frame.requestFocus();
+
+
+        InputTracker controller = new InputTracker(player);
+
+        view.addKeyListener(controller);
+
+        view.setFocusable(true);
+        view.requestFocusInWindow();
+
 
         //optional: uncomment this to make a debugging view
          JFrame debugView = new DebugViewer(world, 500, 500);
