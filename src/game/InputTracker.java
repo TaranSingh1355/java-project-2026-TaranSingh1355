@@ -13,7 +13,7 @@ public class InputTracker implements KeyListener {
     private PlayerTracker player;
 
 private static final float MOVE_SPEED=5;
-private static final float JUMP_FORCE=10;
+private static final float JUMP_FORCE=3f;
 
     // this is a constructor and the class below controls it
     public InputTracker(PlayerTracker player) {
