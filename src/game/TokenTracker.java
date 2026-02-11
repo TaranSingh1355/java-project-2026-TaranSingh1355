@@ -27,7 +27,14 @@ public class TokenTracker extends StaticBody {
         //Rule when token sensor is touched, token vanishes and token amount increases
 
     sensor.addSensorListener(new TokenCollisionRules(sessionTrackerState));
+
+        // attach a visual image to the token
+        this.addImage(new BodyImage("data/coin.png", 1.0f));
     }
+
+
+
+
 
 
 }
