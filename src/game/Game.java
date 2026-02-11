@@ -20,8 +20,9 @@ public class Game {
     /** Initialise a new Game. */
     public Game() {
 
-        //1. make an empty game world
-        World world = new World();
+        //1. make an game world
+        //Level1Tracker already creates ground, player, tokens and sessionstate
+        Level1Tracker world = new Level1Tracker();
 
         //2. populate it with bodies (ex: platforms, collectibles, characters)
 
@@ -36,6 +37,8 @@ public class Game {
         platform1.setPosition(new Vec2(-8, -4f));
 
         //make a character (with an overlaid image)
+        //Game is responsible for wiring the world, view, and input.
+        //The level class is responsible for constructing the bodies
         Shape studentShape = new BoxShape(1,2);
         PlayerTracker player = new PlayerTracker(world);
         player.setPosition(new Vec2(4,-5));
@@ -43,7 +46,7 @@ public class Game {
 
 
         //3. make a view to look into the game world
-        UserView view = new UserView(world, 500, 500);
+        UserView view = new UserView(world, 500,  500), session;
 
 
         //optional: draw a 1-metre grid over the view
