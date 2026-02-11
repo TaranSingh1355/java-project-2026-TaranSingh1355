@@ -16,6 +16,9 @@ public class PlayerTracker extends Walker {
         super(world);
 
 
+        //image is rendered onto the player
+        addImage(new BodyImage("data/student.png", 4));
+
         //this makes it so it can hit the player
         Shape shape = new BoxShape(0.5f, 1.0f);
         new SolidFixture(this, shape);
