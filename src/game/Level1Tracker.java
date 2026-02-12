@@ -73,9 +73,20 @@ public Level1Tracker() {
     StaticBody ceilingWall = new StaticBody(this, ceilingShape);
     ceilingWall.setPosition(new  Vec2(0f, 17.5f)); // the x will be 0 and y will be near to the top so the ceiling
 
+// create platforms to make it difficult
+    Shape platformShapeA = new BoxShape(4f, 0.5f);
+    StaticBody platformA = new StaticBody(this, platformShapeA);
+    platformA.setPosition(new Vec2(-6f,6f));
 
 
+    Shape platformShapeB = new BoxShape(3f, 0.5f);
+    StaticBody platformB = new StaticBody(this, platformShapeB);
+    platformA.setPosition(new Vec2(6f,10f));
 
+
+    Shape platformShapeC = new BoxShape(2.5f, 0.5f);
+    StaticBody platformC = new StaticBody(this, platformShapeC);
+    platformC.setPosition(new Vec2(0f,14f));
 
 
 }
