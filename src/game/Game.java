@@ -53,6 +53,10 @@ public class Game {
         // size the frame to fit the world view
         frame.pack();
 
+        //sets the walls in correct position
+        view.setZoom(20);
+
+        view.setCentre(new Vec2(0, 5));
 
 
         // finally, make the frame visible
