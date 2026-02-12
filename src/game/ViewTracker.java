@@ -48,11 +48,11 @@ protected void paintForeground(Graphics2D gr){
 
 
         //shows number of lives
-        gr.drawString("Lives "+ trackerState.getCurrentLives(), 15, 25);
+        gr.drawString("Lives "+ trackerState.getCurrentLives(), 15, 35);
 
 
         //shows number of tokens collected
-        gr.drawString("Tokens" + trackerState.getTokensCollected() + "/" + trackerState.getFinalAmountTokens(), 15, 45);
+        gr.drawString("Tokens " + trackerState.getTokensCollected() + "/" + trackerState.getFinalAmountTokens(), 15, 55);
 
     }
 
