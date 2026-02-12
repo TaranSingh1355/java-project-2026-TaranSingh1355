@@ -52,6 +52,27 @@ public Level1Tracker() {
     tokenD.setPosition(new Vec2(8, -5));
 
 
+    //Adding bounderies so player doesnt disappear
+
+    // Left wall
+
+    Shape leftWallShape = new BoxShape(0.5f, 20f);
+    StaticBody leftWall = new StaticBody(this, leftWallShape);
+    leftWall.setPosition(new  Vec2(-15f, 0f));
+
+    // right wall
+
+    Shape rightWallShape = new BoxShape(0.5f, 20f);
+    StaticBody rightWall = new StaticBody(this, rightWallShape);
+    rightWall.setPosition(new  Vec2(-15f, 0f));
+
+
+    // Ceiling wall
+
+    Shape ceiling = new BoxShape(0.5f, 20f);
+    StaticBody ceilingWall = new StaticBody(this, ceiling);
+    ceilingWall.setPosition(new  Vec2(-15f, 0f));
+
 
 }
 
