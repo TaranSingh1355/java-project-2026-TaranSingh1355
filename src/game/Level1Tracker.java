@@ -40,16 +40,16 @@ public Level1Tracker() {
     //create 4 tokens in the level 1 world
 
     TokenTracker tokenA = new TokenTracker(this, sessionState);
-    tokenA.setPosition(new Vec2(-8, -5));
+    tokenA.setPosition(new Vec2(-6, 7.1f));
 
     TokenTracker tokenB = new TokenTracker(this, sessionState);
-    tokenB.setPosition(new Vec2(-1, -3));
+    tokenB.setPosition(new Vec2(6f, 11.1f));
 
     TokenTracker tokenC = new TokenTracker(this, sessionState);
-    tokenC.setPosition(new Vec2(6,-2));
+    tokenC.setPosition(new Vec2(0f,15.1f));
 
     TokenTracker tokenD = new TokenTracker(this, sessionState);
-    tokenD.setPosition(new Vec2(8, -5));
+    tokenD.setPosition(new Vec2(8f, -5f));
 
 
     //Adding bounderies so player doesnt disappear
@@ -81,7 +81,7 @@ public Level1Tracker() {
 
     Shape platformShapeB = new BoxShape(3f, 0.5f);
     StaticBody platformB = new StaticBody(this, platformShapeB);
-    platformA.setPosition(new Vec2(6f,10f));
+    platformB.setPosition(new Vec2(6f,10f));
 
 
     Shape platformShapeC = new BoxShape(2.5f, 0.5f);
