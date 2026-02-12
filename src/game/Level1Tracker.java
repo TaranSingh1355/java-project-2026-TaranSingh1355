@@ -58,20 +58,24 @@ public Level1Tracker() {
 
     Shape leftWallShape = new BoxShape(0.5f, 20f);
     StaticBody leftWall = new StaticBody(this, leftWallShape);
-    leftWall.setPosition(new  Vec2(-15f, 0f));
+    leftWall.setPosition(new  Vec2(-12f, 0f));
 
     // right wall
 
     Shape rightWallShape = new BoxShape(0.5f, 20f);
     StaticBody rightWall = new StaticBody(this, rightWallShape);
-    rightWall.setPosition(new  Vec2(-15f, 0f));
+    rightWall.setPosition(new  Vec2(12f, 0f));
 
 
     // Ceiling wall
 
-    Shape ceiling = new BoxShape(0.5f, 20f);
-    StaticBody ceilingWall = new StaticBody(this, ceiling);
-    ceilingWall.setPosition(new  Vec2(-15f, 0f));
+    Shape ceilingShape = new BoxShape(12f, 0.5f);
+    StaticBody ceilingWall = new StaticBody(this, ceilingShape);
+    ceilingWall.setPosition(new  Vec2(0f, 12f)); // the x will be 0 and y will be near to the top so the ceiling
+
+
+
+
 
 
 }
