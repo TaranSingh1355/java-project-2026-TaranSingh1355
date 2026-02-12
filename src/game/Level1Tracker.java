@@ -89,6 +89,15 @@ public Level1Tracker() {
     platformC.setPosition(new Vec2(0f,14f));
 
 
+
+    // Hazard
+    Shape hazardShape = new BoxShape(1f,1f);
+    StaticBody hazard = new StaticBody(this, hazardShape);
+    hazard.setPosition(new Vec2(2f,-6f));
+
+
+    hazard.addCollisionListener(new HazardCollidingRules(playerTracker, sessionState));
+
 }
 
     public PlayerTracker getPlayerTracker() {
