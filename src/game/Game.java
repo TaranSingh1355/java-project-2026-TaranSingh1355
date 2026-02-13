@@ -66,7 +66,7 @@ public class Game {
         frame.requestFocus();
 
 
-        InputTracker controller = new InputTracker(world.getPlayerTracker());
+        InputTracker controller = new InputTracker(world.getPlayerTracker(), world.getSessionTrackerState());
 
         view.addKeyListener(controller);
 

@@ -12,12 +12,18 @@ public class InputTracker implements KeyListener {
     //it helps point to the player so it can be controlled3
     private PlayerTracker player;
 
+
+
+    //references to the session state to stop player movement when players dead
+    private SessionTrackerState trackerState;
+
 private static final float MOVE_SPEED=5;
 private static final float JUMP_FORCE=3f;
 
     // this is a constructor and the class below controls it
-    public InputTracker(PlayerTracker player) {
+    public InputTracker(PlayerTracker player, SessionTrackerState trackerState) {
         this.player = player;
+        this.trackerState = trackerState;
     }
 
 
@@ -59,19 +65,27 @@ private static final float JUMP_FORCE=3f;
     public void keyReleased(KeyEvent ke) {
 
 
-        int key = ke.getKeyCode();
 
+            //Stops all movement when levels finished or players dead
+            if (trackerState.hasNoLivesLeft() || trackerState.isTheLevelFinished()) {
+
+                //Stops player from moving
+                player.stopWalking();
+                return;
+            }
+        int key = ke.getKeyCode();
 
         if (key == KeyEvent.VK_A || key == KeyEvent.VK_D) {
 
             player.stopWalking();
+        }
+
+
 
         }
+
+
+        //this allows the class to compile correctly
+        @Override
+        public void keyTyped(KeyEvent ke) {}
     }
-
-    @Override
-    public void keyTyped(KeyEvent ke) {
-    }
-
-
-}
