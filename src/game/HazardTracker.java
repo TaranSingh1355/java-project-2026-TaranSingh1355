@@ -2,7 +2,7 @@ package game;
 
 import city.cs.engine.StaticBody;
 import city.cs.engine.*;
-
+import org.jbox2d.common.Vec2;
 
 
 //This will be the different obstacles the player must dodge
@@ -15,15 +15,22 @@ import city.cs.engine.*;
 public class HazardTracker extends StaticBody {
 
 
-    private static final BodyImage Zombie = new BodyImage("data/zombie.png");
+    private static final BodyImage Zombie= new BodyImage("data/zombie.png", 2.6f);
     public HazardTracker(World world) {
 
+//this gets x2 so it would be 2.4 in height..
+        super(world, new BoxShape(0.6f, 1.3f));
 
-        super(world, new BoxShape(2f, 0.4f));
 
 
-        //Puts the image of zombie onto the hazard
-        addImage(Zombie);
+        //stored in a variable so I can call img
+
+        //this makes the zombie sit on the platform
+        AttachedImage img = addImage(Zombie);
+
+
+
+        img.setOffset(new Vec2(-0.15f, 0.0f));
     }
 
 

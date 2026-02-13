@@ -92,13 +92,13 @@ public class Level1Tracker extends World {
         // Hazard
 
         HazardTracker hazardA = new HazardTracker(this);
-        hazardA.setPosition(new Vec2(2f, -6f));
+        hazardA.setPosition(new Vec2(2f, -5.6f));
 
         hazardA.addCollisionListener(new HazardCollidingRules(playerTracker, sessionState));
 
 
         HazardTracker hazardB = new HazardTracker(this);
-        hazardB.setPosition(new Vec2(-7f, 6.9f));
+        hazardB.setPosition(new Vec2(-6.8f, 7.4f));
 
         hazardB.addCollisionListener(new
 
