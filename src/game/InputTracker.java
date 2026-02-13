@@ -27,10 +27,18 @@ private static final float JUMP_FORCE=3f;
     }
 
 
+
+
+
     //movements happens when a specific key is pressed
 
     @Override
     public void keyPressed(KeyEvent ke) {
+        //all movement is stopped when level is finished ot the player has no lives
+        if (trackerState.hasNoLivesLeft() || trackerState.isTheLevelFinished()) {
+            player.stopWalking();
+            return;
+        }
 
         //key gets stored
         int key = ke.getKeyCode();
