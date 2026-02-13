@@ -14,6 +14,7 @@ import javax.swing.*;
 
 //This will show the information on the actual screen
 public class ViewTracker extends UserView {
+    private Image background;
 
 
     private final SessionTrackerState trackerState;
@@ -29,14 +30,19 @@ public class ViewTracker extends UserView {
         //stores tracker state so it can be used later
         this.trackerState = trackerState;
 
+
+
+
         //get the background image for level
-        background = new ImageIcon("backgroundColorForest.png").getImage();
+        //the background forest image
+        this.background = new ImageIcon("data/backgroundColorForest.png").getImage();
     }
-//the background forest image
-    private Image background;
+    @Override
+    protected void paintBackground(Graphics2D g2D){
+        g2D.drawImage(background, 0,0, getWidth(), getHeight(), this);
+    }
 
-
-//Used from UserView
+    //Used from UserView
     //This is a drawing tool which will appear at the top of the world
     @Override
 protected void paintForeground(Graphics2D gr){
