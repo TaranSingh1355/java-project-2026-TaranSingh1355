@@ -57,8 +57,16 @@ public class SessionTrackerState {
     // this gets the final amount of tokens collected
     public int getFinalAmountTokens() {
         return finalAmountTokens;
+
     }
 
-}
+
+    public boolean isTheLevelFinished(){
+        return tokensCollected >= finalAmountTokens; }
+
+    }
+
+
+
 
 
