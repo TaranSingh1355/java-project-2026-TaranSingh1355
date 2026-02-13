@@ -63,10 +63,12 @@ protected void paintForeground(Graphics2D gr){
         //Message that will appear on screen
 
         if (trackerState.isTheLevelFinished()){
-            gr.drawString("Level finished", 15, 55);
+            gr.drawString("Level finished", 200, 300);
+            gr.setFont((new Font("Arial", Font.BOLD, 70)));
 
         } else if (trackerState.hasNoLivesLeft()){
-        gr.drawString("No lives left", 15, 55);}
+        gr.drawString("No lives left", 200, 300);
+            gr.setFont((new Font("Arial", Font.BOLD, 70)));}
     }
 
 
