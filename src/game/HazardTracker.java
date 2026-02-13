@@ -14,10 +14,16 @@ import city.cs.engine.*;
 
 public class HazardTracker extends StaticBody {
 
+
+    private static final BodyImage Zombie = new BodyImage("data/zombie.png");
     public HazardTracker(World world) {
 
 
         super(world, new BoxShape(2f, 0.4f));
+
+
+        //Puts the image of zombie onto the hazard
+        addImage(Zombie);
     }
 
 

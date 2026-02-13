@@ -14,113 +14,104 @@ public class Level1Tracker extends World {
     private final SessionTrackerState sessionState;
 
 
-public Level1Tracker() {
-    super();
+    public Level1Tracker() {
+        super();
 
-    //creating the platform
-    Shape groundShape = null;
-
-
-    //creates a wide floor
-    groundShape = new BoxShape(30f, 0.5f);
+        //creating the platform
+        Shape groundShape = null;
 
 
-    //The ground will not move
-    StaticBody ground = new StaticBody(this, groundShape);
-
-    //The floor is set to be under the player
-    ground.setPosition(new Vec2(0f, -7f));
-
-    //It has 2 lives and 4 tokens
-    sessionState = new SessionTrackerState(2, 4);
+        //creates a wide floor
+        groundShape = new BoxShape(30f, 0.5f);
 
 
-    playerTracker = new PlayerTracker(this);
-    playerTracker.setPosition(new Vec2(-5, -5));
-    //create 4 tokens in the level 1 world
+        //The ground will not move
+        StaticBody ground = new StaticBody(this, groundShape);
 
-    TokenTracker tokenA = new TokenTracker(this, sessionState);
-    tokenA.setPosition(new Vec2(-6, 7.1f));
+        //The floor is set to be under the player
+        ground.setPosition(new Vec2(0f, -7f));
 
-    TokenTracker tokenB = new TokenTracker(this, sessionState);
-    tokenB.setPosition(new Vec2(6f, 11.1f));
-
-    TokenTracker tokenC = new TokenTracker(this, sessionState);
-    tokenC.setPosition(new Vec2(0f,15.1f));
-
-    TokenTracker tokenD = new TokenTracker(this, sessionState);
-    tokenD.setPosition(new Vec2(8f, -5f));
+        //It has 2 lives and 4 tokens
+        sessionState = new SessionTrackerState(2, 4);
 
 
-    //Adding bounderies so player doesnt disappear
+        playerTracker = new PlayerTracker(this);
+        playerTracker.setPosition(new Vec2(-5, -5));
+        //create 4 tokens in the level 1 world
 
-    // Left wall
+        TokenTracker tokenA = new TokenTracker(this, sessionState);
+        tokenA.setPosition(new Vec2(-6, 7.1f));
 
-    Shape leftWallShape = new BoxShape(0.5f, 20f);
-    StaticBody leftWall = new StaticBody(this, leftWallShape);
-    leftWall.setPosition(new  Vec2(-12.5f, 0f));
+        TokenTracker tokenB = new TokenTracker(this, sessionState);
+        tokenB.setPosition(new Vec2(6f, 11.1f));
 
-    // right wall
+        TokenTracker tokenC = new TokenTracker(this, sessionState);
+        tokenC.setPosition(new Vec2(0f, 15.1f));
 
-    Shape rightWallShape = new BoxShape(0.5f, 20f);
-    StaticBody rightWall = new StaticBody(this, rightWallShape);
-    rightWall.setPosition(new  Vec2(12.5f, 0f));
+        TokenTracker tokenD = new TokenTracker(this, sessionState);
+        tokenD.setPosition(new Vec2(8f, -5f));
 
 
-    // Ceiling wall
+        //Adding bounderies so player doesnt disappear
 
-    Shape ceilingShape = new BoxShape(12f, 0.5f);
-    StaticBody ceilingWall = new StaticBody(this, ceilingShape);
-    ceilingWall.setPosition(new  Vec2(0f, 17.5f)); // the x will be 0 and y will be near to the top so the ceiling
+        // Left wall
+
+        Shape leftWallShape = new BoxShape(0.5f, 20f);
+        StaticBody leftWall = new StaticBody(this, leftWallShape);
+        leftWall.setPosition(new Vec2(-12.5f, 0f));
+
+        // right wall
+
+        Shape rightWallShape = new BoxShape(0.5f, 20f);
+        StaticBody rightWall = new StaticBody(this, rightWallShape);
+        rightWall.setPosition(new Vec2(12.5f, 0f));
+
+
+        // Ceiling wall
+
+        Shape ceilingShape = new BoxShape(12f, 0.5f);
+        StaticBody ceilingWall = new StaticBody(this, ceilingShape);
+        ceilingWall.setPosition(new Vec2(0f, 17.5f)); // the x will be 0 and y will be near to the top so the ceiling
 
 // create platforms to make it difficult
-    Shape platformShapeA = new BoxShape(4f, 0.5f);
-    StaticBody platformA = new StaticBody(this, platformShapeA);
-    platformA.setPosition(new Vec2(-6f,6f));
+        Shape platformShapeA = new BoxShape(4f, 0.5f);
+        StaticBody platformA = new StaticBody(this, platformShapeA);
+        platformA.setPosition(new Vec2(-6f, 6f));
 
 
-    Shape platformShapeB = new BoxShape(3f, 0.5f);
-    StaticBody platformB = new StaticBody(this, platformShapeB);
-    platformB.setPosition(new Vec2(6f,10f));
+        Shape platformShapeB = new BoxShape(3f, 0.5f);
+        StaticBody platformB = new StaticBody(this, platformShapeB);
+        platformB.setPosition(new Vec2(6f, 10f));
 
 
-    Shape platformShapeC = new BoxShape(2.5f, 0.5f);
-    StaticBody platformC = new StaticBody(this, platformShapeC);
-    platformC.setPosition(new Vec2(0f,14f));
+        Shape platformShapeC = new BoxShape(2.5f, 0.5f);
+        StaticBody platformC = new StaticBody(this, platformShapeC);
+        platformC.setPosition(new Vec2(0f, 14f));
 
 
+        // Hazard
 
-    // Hazard
-    Shape hazardShapeA = new BoxShape(1f,1f);
-    StaticBody hazardA = new StaticBody(this, hazardShapeA);
-    hazardA.setPosition(new Vec2(2f,-6f));
+        HazardTracker hazardA = new HazardTracker(this);
+        hazardA.setPosition(new Vec2(2f, -6f));
 
-
-    hazardA.addCollisionListener(new HazardCollidingRules(playerTracker, sessionState));
+        hazardA.addCollisionListener(new HazardCollidingRules(playerTracker, sessionState));
 
 
+        HazardTracker hazardB = new HazardTracker(this);
+        hazardB.setPosition(new Vec2(-7f, 6.9f));
 
-    //another hazard to make it more difficult
-    Shape hazardShapeB = new BoxShape(1f,1f);
-    StaticBody hazardB = new StaticBody(this, hazardShapeB);
-    hazardB.setPosition(new Vec2(-8f,7.5f));
+        hazardB.addCollisionListener(new
 
-
-    hazardB.addCollisionListener(new HazardCollidingRules(playerTracker, sessionState));
-
-
-
-
-}
+                HazardCollidingRules(playerTracker, sessionState));
+    }
 
     public PlayerTracker getPlayerTracker() {
         return playerTracker;
     }
 
     public SessionTrackerState getSessionTrackerState() {
-    return sessionState;
+        return sessionState;
     }
-
 
 
 }
