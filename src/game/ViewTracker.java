@@ -5,7 +5,7 @@ import city.cs.engine.*;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
-
+import javax.swing.*;
 
 //This will use the paintForeground to alter lives and token score
 //This will render the HUD
@@ -29,8 +29,11 @@ public class ViewTracker extends UserView {
         //stores tracker state so it can be used later
         this.trackerState = trackerState;
 
+        //get the background image for level
+        background = new ImageIcon("backgroundColorForest.png").getImage();
     }
-
+//the background forest image
+    private Image background;
 
 
 //Used from UserView
