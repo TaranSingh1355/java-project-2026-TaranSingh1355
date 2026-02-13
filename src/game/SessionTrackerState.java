@@ -61,11 +61,15 @@ public class SessionTrackerState {
     }
 
 
-    public boolean isTheLevelFinished(){
-        return tokensCollected >= finalAmountTokens; }
-
+    public boolean isTheLevelFinished() {
+        return tokensCollected >= finalAmountTokens;
     }
 
+
+    public boolean hasNoLivesLeft() {
+        return currentLives <= 0;
+    }
+}
 
 
 
