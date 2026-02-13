@@ -54,6 +54,19 @@ protected void paintForeground(Graphics2D gr){
         //shows number of tokens collected
         gr.drawString("Tokens " + trackerState.getTokensCollected() + "/" + trackerState.getFinalAmountTokens(), 15, 55);
 
+
+
+
+
+
+
+        //Message that will appear on screen
+
+        if (trackerState.isTheLevelFinished()){
+            gr.drawString("Level finished", 15, 55);
+
+        } else if (trackerState.hasNoLivesLeft()){
+        gr.drawString("No lives left", 15, 55);}
     }
 
 
