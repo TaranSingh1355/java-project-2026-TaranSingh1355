@@ -103,7 +103,7 @@ public Level1Tracker() {
     //another hazard to make it more difficult
     Shape hazardShapeB = new BoxShape(1f,1f);
     StaticBody hazardB = new StaticBody(this, hazardShapeB);
-    hazardB.setPosition(new Vec2(2f,-6f));
+    hazardB.setPosition(new Vec2(-8f,7.5f));
 
 
     hazardB.addCollisionListener(new HazardCollidingRules(playerTracker, sessionState));
